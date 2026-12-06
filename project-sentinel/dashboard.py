@@ -16,7 +16,7 @@ import security_scanner
 
 LOCAL_CHAOS_BASE = "http://127.0.0.1:8000"
 STORE_ID = os.environ.get("STORE_ID", "")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 st.set_page_config(
     page_title="Project Sentinel | Autonomous AIOps Command Center",
@@ -25,89 +25,38 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# --- STATIC WARM BISCUIT & TOASTED CREAM THEME ---
+# --- ELEVATED WARM BISCUIT, ESPRESSO & TERRACOTTA COMMAND CENTER UI ---
 st.markdown(
     """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
-html, body, .stApp, [data-testid="stAppViewContainer"] {
-    background-color: #EFE6D8 !important;
-    color: #2C221E !important;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-}
-header[data-testid="stHeader"] { background-color: #EFE6D8 !important; }
-section[data-testid="stSidebar"] {
-    background-color: #E6DAC8 !important;
-    border-right: 1px solid #CBB99E !important;
-}
-section[data-testid="stSidebar"] * { color: #2C221E !important; }
-.stTextInput input, .stSelectbox div[data-baseweb="select"] > div {
-    background-color: #F7F1E5 !important;
-    color: #2C221E !important;
-    border: 1px solid #C8B79E !important;
-    border-radius: 10px !important;
-}
-div[data-testid="stExpander"], div[data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #F7F1E5 !important;
-    border: 1px solid #D0C0A8 !important;
-    border-radius: 12px !important;
-}
-.stButton > button {
-    border-radius: 10px !important;
-    font-weight: 700 !important;
-    border: 1px solid #C8B69B !important;
-    background-color: #F7F1E5 !important;
-    color: #2C221E !important;
-}
-.stButton > button:hover {
-    background-color: #E8DCC8 !important;
-    border-color: #B84A27 !important;
-}
-.stButton > button[kind="primary"] {
-    background-color: #B84A27 !important;
-    color: #FFFBF5 !important;
-    border: none !important;
-}
-.sentinel-header {
-    background-color: #3A2A24;
-    border: 1px solid #6E5244;
-    border-radius: 14px;
-    padding: 1.25rem 1.6rem;
-    margin-bottom: 1.1rem;
-    color: #FDF8F0;
-}
-.sentinel-header-title { font-size: 1.65rem; font-weight: 800; color: #FDF8F0; margin: 0; }
-.sentinel-header-sub { font-size: 0.9rem; color: #EADBC8; margin-top: 0.25rem; }
-.kpi-card {
-    background-color: #F7F1E5;
-    border: 1px solid #D0C0A8;
-    border-radius: 12px;
-    padding: 1rem 1.2rem;
-}
-.kpi-label {
-    font-size: 0.74rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #574940;
-    margin-bottom: 0.3rem;
-}
-.kpi-value { font-size: 1.45rem; font-weight: 800; color: #2C221E; }
-.kpi-sub { font-size: 0.76rem; font-weight: 600; color: #574940; margin-top: 0.3rem; }
-.service-chip {
-    background-color: #F7F1E5;
-    border: 1px solid #CBB99E;
-    border-left: 4px solid #25637A;
-    border-radius: 10px;
-    padding: 0.5rem 0.75rem;
-    margin-bottom: 0.45rem;
-}
+html, body, .stApp, [data-testid="stAppViewContainer"] { background: radial-gradient(circle at top right, #F5EDE0 0%, #EFE6D8 55%, #E8DDD0 100%) !important; color: #261D19 !important; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important; }
+header[data-testid="stHeader"] { background: transparent !important; }
+section[data-testid="stSidebar"] { background: linear-gradient(180deg, #E7DBC9 0%, #DFD1BC 100%) !important; border-right: 1px solid #C5B296 !important; }
+section[data-testid="stSidebar"] * { color: #261D19 !important; }
+.stTextInput input, .stSelectbox div[data-baseweb="select"] > div { background-color: #FAF5EC !important; color: #261D19 !important; border: 1px solid #C6B49A !important; border-radius: 10px !important; box-shadow: inset 0 1px 2px rgba(44, 34, 30, 0.05) !important; }
+.stTextInput input:focus { border-color: #B84A27 !important; box-shadow: 0 0 0 2px rgba(184, 74, 39, 0.18) !important; }
+div[data-testid="stExpander"], div[data-testid="stVerticalBlockBorderWrapper"] { background-color: #FAF5EC !important; border: 1px solid #D3C3AB !important; border-radius: 14px !important; box-shadow: 0 4px 14px rgba(44, 34, 30, 0.04) !important; }
+.stButton > button { border-radius: 10px !important; font-weight: 700 !important; font-size: 0.84rem !important; border: 1px solid #C4B196 !important; background-color: #FAF5EC !important; color: #261D19 !important; transition: all 0.18s ease !important; box-shadow: 0 2px 5px rgba(44, 34, 30, 0.04) !important; }
+.stButton > button:hover { background-color: #EFE4D2 !important; border-color: #B84A27 !important; transform: translateY(-1px) !important; }
+.stButton > button[kind="primary"] { background: linear-gradient(135deg, #C4532E 0%, #9E3B1B 100%) !important; color: #FFFDF9 !important; border: none !important; box-shadow: 0 4px 12px rgba(184, 74, 39, 0.28) !important; }
+.stButton > button[kind="primary"]:hover { background: linear-gradient(135deg, #D25C36 0%, #AE4220 100%) !important; }
+@keyframes pulseRing { 0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(46, 204, 113, 0); } 100% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); } }
+.live-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background-color: #2ECC71; margin-right: 8px; animation: pulseRing 2s infinite; }
+.sentinel-hero { background: linear-gradient(135deg, #2E201B 0%, #463129 60%, #5B3B2E 100%); border: 1px solid #755648; border-radius: 16px; padding: 1.35rem 1.75rem; margin-bottom: 1.15rem; box-shadow: 0 10px 26px rgba(38, 29, 25, 0.14); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.sentinel-hero-title { font-size: 1.6rem; font-weight: 800; color: #FFFBF4; letter-spacing: -0.02em; margin: 0; }.sentinel-hero-sub { font-size: 0.88rem; color: #E7D6C1; margin-top: 0.25rem; }
+.live-pill { background: rgba(255, 251, 244, 0.1); border: 1px solid rgba(255, 251, 244, 0.22); color: #FFFBF4; padding: 0.42rem 0.9rem; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 600; display: inline-flex; align-items: center; }
+.kpi-card { background: linear-gradient(180deg, #FCF8F2 0%, #F5EDE0 100%); border: 1px solid #D1C0A6; border-top: 3px solid #B84A27; border-radius: 14px; padding: 1.05rem 1.2rem; box-shadow: 0 4px 12px rgba(44, 34, 30, 0.04); transition: transform 0.18s ease, box-shadow 0.18s ease; }.kpi-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(44, 34, 30, 0.08); }.kpi-card.healthy-accent { border-top-color: #1F7A54; }.kpi-card.warn-accent { border-top-color: #D97706; }.kpi-card.info-accent { border-top-color: #25637A; }
+.kpi-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #635349; margin-bottom: 0.35rem; }.kpi-value { font-size: 1.48rem; font-weight: 800; color: #261D19; letter-spacing: -0.02em; }.kpi-sub { font-size: 0.76rem; font-weight: 600; color: #5C4D43; margin-top: 0.35rem; }
+.agent-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1rem; }@media (max-width: 900px) { .agent-strip { grid-template-columns: repeat(2, 1fr); } }
+.agent-node { background-color: #FAF5EC; border: 1px solid #D3C3AB; border-radius: 12px; padding: 0.75rem 0.95rem; display: flex; align-items: center; gap: 0.7rem; }.agent-badge { background: #3A2A24; color: #FFFBF4; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 0.28rem 0.55rem; border-radius: 8px; white-space: nowrap; }.agent-title { font-size: 0.83rem; font-weight: 800; color: #261D19; }.agent-desc { font-size: 0.72rem; color: #5E4E44; }
+.topo-card { background: #FAF5EC; border: 1px solid #D1C0A6; border-left: 4px solid #1F7A54; border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 0.5rem; }.topo-card.degraded { border-left-color: #C43E1C; background: #FDF2EE; }.topo-header { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.88rem; }.lat-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; background: #EFE4D2; color: #261D19; padding: 0.15rem 0.5rem; border-radius: 6px; }
+.service-chip { background-color: #FAF5EC; border: 1px solid #C9B79C; border-left: 4px solid #25637A; border-radius: 10px; padding: 0.55rem 0.75rem; margin-bottom: 0.45rem; }.service-chip.down { border-left-color: #C43E1C; }
+.stTabs [data-baseweb="tab-list"] { gap: 8px; background-color: #E7DBC9; padding: 6px; border-radius: 12px; border: 1px solid #C9B79C; }.stTabs [data-baseweb="tab"] { border-radius: 8px !important; font-weight: 700 !important; color: #4A3C35 !important; padding: 6px 16px !important; }.stTabs [aria-selected="true"] { background-color: #FAF5EC !important; color: #B84A27 !important; box-shadow: 0 2px 6px rgba(44, 34, 30, 0.08) !important; }
 </style>
 """,
     unsafe_allow_html=True,
 )
-
 
 @st.cache_resource
 def get_gemini_client():
@@ -186,27 +135,30 @@ with st.sidebar:
         st.rerun()
 
     if auto_heal:
-        st.success("🟢 Autonomous Mode Active (Zero-Touch)")
+        st.success("🟢 Zero-Touch Autonomous Mode")
     else:
-        st.warning("🟡 Safeguard Mode (Human Approval Gate)")
+        st.warning("🟡 Human Approval Gate Active")
 
     cpu_now = psutil.cpu_percent(interval=0.1)
     ram_now = psutil.virtual_memory().percent
-    st.caption(f"🖥️ Host CPU: **{cpu_now:.1f}%** • RAM: **{ram_now:.1f}%**")
+    st.caption(f"🖥️ Node CPU: **{cpu_now:.1f}%** • RAM: **{ram_now:.1f}%**")
 
     st.divider()
 
-    st.markdown("#### 🔗 Service Topology & Targets")
+    st.markdown("#### 🔗 Monitored Endpoints")
     for t in targets:
         c_name, c_del = st.columns([4, 1])
         safe_name = html.escape(str(t["name"]))
         safe_url = html.escape(str(t["url"]))
         dep_txt = f"↳ Depends on: {html.escape(str(t['depends_on']))}" if t.get("depends_on") else "↳ Tier-0 Core Service"
-        dot = "🟢" if t.get("status", "HEALTHY") == "HEALTHY" else "🔴"
+        is_ok = t.get("status", "HEALTHY") == "HEALTHY"
+        dot = "🟢" if is_ok else "🔴"
+        chip_cls = "service-chip" if is_ok else "service-chip down"
+        lat_val = t.get("last_latency_ms", 0.0)
         c_name.markdown(
             f"""
-            <div class="service-chip">
-                <div style="font-weight:700; font-size:0.83rem;">{dot} {safe_name}</div>
+            <div class="{chip_cls}">
+                <div style="font-weight:700; font-size:0.83rem;">{dot} {safe_name} <span style="float:right; font-family:'JetBrains Mono',monospace; font-size:0.7rem;">{lat_val}ms</span></div>
                 <div style="font-size:0.71rem; color:#574940;">{dep_txt}</div>
                 <div style="font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:#25637A; word-break:break-all;">{safe_url}</div>
             </div>
@@ -219,8 +171,8 @@ with st.sidebar:
                 st.cache_data.clear()
                 st.rerun()
 
-    add_url = st.text_input("Add Cloud Endpoint", placeholder="https://httpstat.us/503")
-    if st.button("➕ Watch Endpoint", use_container_width=True):
+    add_url = st.text_input("Watch New Cloud Endpoint", placeholder="https://httpstat.us/503")
+    if st.button("➕ Add Target Node", use_container_width=True):
         raw = add_url.strip().strip("[]()\"' ")
         if raw:
             clean_url = raw if raw.startswith(("http://", "https://")) else f"https://{raw}"
@@ -231,13 +183,13 @@ with st.sidebar:
 
     st.divider()
 
-    st.markdown("#### 💥 Chaos Engineering Simulator")
+    st.markdown("#### 💥 Chaos Fault Injector")
     chaos_buttons = [
-        ("🔮 Predictive Latency Drift", "predictive_drift", "Gradual latency creep caught before crash!"),
+        ("🔮 Predictive Latency Drift", "predictive_drift", "Gradual latency creep injected — watch Z-Score climb!"),
         ("💾 Memory Leak (HTTP 500)", "memory_leak", "Heap exhaustion injected!"),
         ("🗄️ Exhaust DB Pool (HTTP 503)", "db_pool", "Postgres connection pool exhausted!"),
-        ("🔁 Stubborn Crash (Fallback Demo)", "stubborn_crash", "Corrupted worker injected (tests fallback verification)!"),
-        ("🌐 Rate-Limit Storm (HTTP 429)", "rate_limit", "429 storm triggered!"),
+        ("🔁 Stubborn Crash (Fallback)", "stubborn_crash", "Corrupted worker injected (tests fallback escalation)!"),
+        ("🌐 Rate-Limit Storm (HTTP 429)", "rate_limit", "429 gateway storm triggered!"),
         ("🔐 SSL Cert Drift (HTTP 502)", "ssl_drift", "SSL expiry drift triggered!"),
     ]
     for label, mode_key, toast_msg in chaos_buttons:
@@ -249,7 +201,7 @@ with st.sidebar:
                 st.error(f"Target app unreachable: {e}")
 
     st.divider()
-    if st.button("🧹 Reset History & State", use_container_width=True):
+    if st.button("🧹 Reset Telemetry & Logs", use_container_width=True):
         db.clear_incidents()
         db.update_config({"pending_incident": None, "status": "HEALTHY", "approved_fix": False})
         try:
@@ -259,19 +211,54 @@ with st.sidebar:
         st.cache_data.clear()
         st.rerun()
 
-# --- HEADER ---
+# --- HERO BANNER & 4-AGENT ARCHITECTURE STRIP ---
 st.markdown(
-    """
-    <div class="sentinel-header">
-        <div class="sentinel-header-title">🛡️ Project Sentinel — Autonomous Operations & Self-Healing Command Center</div>
-        <div class="sentinel-header-sub">4-Agent AIOps Pipeline: Predictive Anomaly Detection • Dependency RCA • Permission-Gated Remediation • Closed-Loop Verification</div>
+    f"""
+    <div class="sentinel-hero">
+        <div>
+            <div class="sentinel-hero-title">🛡️ Project Sentinel — Autonomous AIOps Command Center</div>
+            <div class="sentinel-hero-sub">Predictive Z-Score Telemetry • Dependency-Aware RCA • Permission-Gated Remediation • Closed-Loop Verification</div>
+        </div>
+        <div class="live-pill">
+            <span class="live-dot"></span>TELEMETRY STREAM ACTIVE • 2s POLL
+        </div>
+    </div>
+    <div class="agent-strip">
+        <div class="agent-node">
+            <span class="agent-badge">AGENT 1</span>
+            <div>
+                <div class="agent-title">Observer</div>
+                <div class="agent-desc">HTTP, TLS & Z-Score drift</div>
+            </div>
+        </div>
+        <div class="agent-node">
+            <span class="agent-badge">AGENT 2</span>
+            <div>
+                <div class="agent-title">Investigator</div>
+                <div class="agent-desc">{GEMINI_MODEL} + Topology RCA</div>
+            </div>
+        </div>
+        <div class="agent-node">
+            <span class="agent-badge">AGENT 3</span>
+            <div>
+                <div class="agent-title">Remediator</div>
+                <div class="agent-desc">Policy & Human-Gate fix</div>
+            </div>
+        </div>
+        <div class="agent-node">
+            <span class="agent-badge">AGENT 4</span>
+            <div>
+                <div class="agent-title">Verifier</div>
+                <div class="agent-desc">Post-check + Fallback reset</div>
+            </div>
+        </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
 
-# --- LIVE TELEMETRY, CHARTS & MULTI-AGENT VERIFICATION ---
+# --- LIVE TELEMETRY, TOPOLOGY, CHARTS & INCIDENT TIMELINE ---
 @st.fragment(run_every="3s")
 def live_telemetry_section():
     live_cfg, live_targets, incidents, metrics_hist = cached_telemetry_snapshot()
@@ -285,19 +272,22 @@ def live_telemetry_section():
 
     if status == "HEALTHY":
         status_text = "🟢 ALL HEALTHY"
+        kpi1_cls = "kpi-card healthy-accent"
     elif status == "AWAITING_APPROVAL":
         status_text = "🟡 APPROVAL GATE"
+        kpi1_cls = "kpi-card warn-accent"
     else:
         status_text = "🔴 INCIDENT ACTIVE"
+        kpi1_cls = "kpi-card"
 
     col1, col2, col3, col4 = st.columns(4)
     with col1:
         st.markdown(
             f"""
-            <div class="kpi-card">
+            <div class="{kpi1_cls}">
                 <div class="kpi-label">Fleet Health Status</div>
                 <div class="kpi-value">{status_text}</div>
-                <div class="kpi-sub">{len(live_targets)} Monitored Nodes</div>
+                <div class="kpi-sub">{len(live_targets)} Active Service Nodes</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -306,21 +296,22 @@ def live_telemetry_section():
         mttr_val = f"⚡ {avg_mttr}s" if incidents else "Standby"
         st.markdown(
             f"""
-            <div class="kpi-card">
-                <div class="kpi-label">Verified MTTR</div>
+            <div class="kpi-card info-accent">
+                <div class="kpi-label">Verified Mean Time to Recover</div>
                 <div class="kpi-value">{mttr_val}</div>
-                <div class="kpi-sub">Closed-Loop SLA &lt; 10s</div>
+                <div class="kpi-sub">Closed-Loop SLA Target &lt; 10s</div>
             </div>
             """,
             unsafe_allow_html=True,
         )
     with col3:
+        latest_z = metrics_hist[-1]["anomaly_score"] if metrics_hist else 0.0
         st.markdown(
             f"""
             <div class="kpi-card">
-                <div class="kpi-label">AI Reasoning Engine</div>
-                <div class="kpi-value">🤖 4-Agent Loop</div>
-                <div class="kpi-sub">{GEMINI_MODEL} + Z-Score</div>
+                <div class="kpi-label">Live Anomaly Z-Score</div>
+                <div class="kpi-value">📊 {latest_z}σ</div>
+                <div class="kpi-sub">Predictive Trigger &gt; 3.2σ</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -328,10 +319,10 @@ def live_telemetry_section():
     with col4:
         st.markdown(
             f"""
-            <div class="kpi-card">
+            <div class="kpi-card healthy-accent">
                 <div class="kpi-label">Self-Healed Incidents</div>
                 <div class="kpi-value">✅ {len(incidents)} Verified</div>
-                <div class="kpi-sub">100% Audit Logged</div>
+                <div class="kpi-sub">100% Immutable Audit Trail</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -362,6 +353,27 @@ def live_telemetry_section():
                     st.rerun()
         st.divider()
 
+    # Live Service Node Cards
+    node_cols = st.columns(min(4, max(1, len(live_targets))))
+    for idx, node in enumerate(live_targets):
+        with node_cols[idx % len(node_cols)]:
+            is_healthy = node.get("status", "HEALTHY") == "HEALTHY"
+            card_cls = "topo-card" if is_healthy else "topo-card degraded"
+            badge = "🟢 ONLINE" if is_healthy else "🔴 DEGRADED"
+            dep_info = f"Upstream: {html.escape(str(node['depends_on']))}" if node.get("depends_on") else "Root Infrastructure"
+            st.markdown(
+                f"""
+                <div class="{card_cls}">
+                    <div class="topo-header">
+                        <span>{html.escape(str(node['name']))}</span>
+                        <span class="lat-pill">{node.get('last_latency_ms', 0.0)} ms</span>
+                    </div>
+                    <div style="font-size:0.75rem; margin-top:0.3rem; color:#574940;">{badge} • {dep_info}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
     if metrics_hist:
         chart_c1, chart_c2 = st.columns(2)
         df_m = pd.DataFrame(metrics_hist)
@@ -369,17 +381,17 @@ def live_telemetry_section():
             with st.container(border=True):
                 st.markdown("**📈 Real-Time Service Latency (ms)**")
                 piv_lat = df_m.pivot_table(index="timestamp", columns="service", values="latency_ms", aggfunc="last")
-                st.line_chart(piv_lat, height=180)
+                st.line_chart(piv_lat, height=200)
         with chart_c2:
             with st.container(border=True):
                 st.markdown("**🧠 Predictive Anomaly Z-Score & Host CPU %**")
                 piv_anom = df_m.groupby("timestamp")[["anomaly_score", "cpu_pct"]].last()
-                st.line_chart(piv_anom, height=180)
+                st.line_chart(piv_anom, height=200)
 
     st.subheader("📋 Verified Incident Timeline & Multi-Agent Post-Mortems")
 
     if not incidents:
-        st.info("System healthy. Click any fault button in the sidebar Chaos Simulator to demonstrate live detection, RCA, self-healing, and verification.")
+        st.info("All services nominal. Trigger any fault scenario in the left **Chaos Fault Injector** to observe real-time detection, Gemini root-cause analysis, automated recovery, and post-check verification.")
     else:
         for idx, inc in enumerate(incidents[:6]):
             ts = str(inc.get("created_at", ""))[:19].replace("T", " ")
@@ -429,13 +441,15 @@ def live_telemetry_section():
 
 live_telemetry_section()
 
-st.divider()
+st.write("")
 
+# --- TABBED WORKSPACE FOR DEVSECOPS AUDITOR & SRE COPILOT ---
+tab_sec, tab_chat = st.tabs([
+    "🔐 DevSecOps Vulnerability & Configuration Auditor",
+    "💬 Autonomous SRE Copilot",
+])
 
-# --- MULTI-TARGET VULNERABILITY SCANNER ---
-@st.fragment
-def security_scanner_section():
-    st.subheader("🔐 DevSecOps Vulnerability & Configuration Auditor (HTTPS • CSV • PDF)")
+with tab_sec:
     scan_col_url, scan_col_file = st.columns(2)
 
     with scan_col_url:
@@ -486,36 +500,32 @@ def security_scanner_section():
                 st.markdown("**Remediation:**")
                 st.markdown(rep.remediation_steps)
 
+with tab_chat:
+    head_col, clear_col = st.columns([4, 1])
+    with head_col:
+        answer_level = st.radio("Answer Depth:", options=["Basic", "Medium", "Advanced"], index=1, horizontal=True)
+    with clear_col:
+        if st.button("🗑️ Clear Chat", use_container_width=True):
+            st.session_state["chat_messages"] = []
+            st.rerun()
 
-security_scanner_section()
+    if "chat_messages" not in st.session_state:
+        st.session_state["chat_messages"] = [
+            {"role": "assistant", "content": "Ask any SRE, root-cause, Kubernetes/Docker, or incident recovery question below."}
+        ]
 
-st.divider()
+    chat_box = st.container(height=260)
+    with chat_box:
+        for msg in st.session_state["chat_messages"]:
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["content"])
 
-# --- SRE COPILOT ---
-st.subheader("💬 Autonomous SRE Copilot")
-head_col, clear_col = st.columns([4, 1])
-with head_col:
-    answer_level = st.radio("Answer Depth:", options=["Basic", "Medium", "Advanced"], index=1, horizontal=True)
-with clear_col:
-    if st.button("🗑️ Clear Chat", use_container_width=True):
-        st.session_state["chat_messages"] = []
+    typed_prompt = st.chat_input("Ask an SRE troubleshooting question...")
+    if typed_prompt:
+        st.session_state["chat_messages"].append({"role": "user", "content": f"**[{answer_level}]** {typed_prompt}"})
+        _, _, latest_inc, _ = cached_telemetry_snapshot()
+        reply = ask_sentinel_copilot(typed_prompt, answer_level, latest_inc)
+        st.session_state["chat_messages"].append({"role": "assistant", "content": f"**[{answer_level}]**\n\n{reply}"})
         st.rerun()
 
-if "chat_messages" not in st.session_state:
-    st.session_state["chat_messages"] = [
-        {"role": "assistant", "content": "Ask any SRE, root-cause, Kubernetes/Docker, or incident recovery question below."}
-    ]
 
-chat_box = st.container(height=250)
-with chat_box:
-    for msg in st.session_state["chat_messages"]:
-        with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
-
-typed_prompt = st.chat_input("Ask an SRE troubleshooting question...")
-if typed_prompt:
-    st.session_state["chat_messages"].append({"role": "user", "content": f"**[{answer_level}]** {typed_prompt}"})
-    _, _, latest_inc, _ = cached_telemetry_snapshot()
-    reply = ask_sentinel_copilot(typed_prompt, answer_level, latest_inc)
-    st.session_state["chat_messages"].append({"role": "assistant", "content": f"**[{answer_level}]**\n\n{reply}"})
-    st.rerun()
